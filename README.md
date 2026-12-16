@@ -93,3 +93,40 @@ To change the message, edit the text between the quotes: `alert('Your message he
 - **`msg` not recognized/disabled:** Use the local popup method instead.
 - **`net send` doesn’t work:** It was removed from modern Windows.
 - Only use this with friends who agree to it. Unsolicited popups can break school rules.
+
+
+You can’t reliably get *every* PC’s hostname remotely on a locked-down school network, but you can try these from your own PC (no admin). Results depend on what the network allows.
+
+## 1. List computers your PC can see
+```bat
+net view
+```
+If it works, it will show computer names. If it’s empty or says access denied, discovery is blocked.
+
+## 2. Find names from IP addresses your PC knows
+```bat
+arp -a
+```
+This lists IPs. For any IP that might be your friend’s, try:
+```bat
+ping -a 192.168.x.x
+```
+(Replace with the IP.) Sometimes this shows the hostname. You can also try:
+```bat
+nbtstat -A 192.168.x.x
+```
+
+## 3. Best option if your friend is nearby
+Ask your friend to run this on their PC and tell you the result (you don’t have to go to it if they can read it to you):
+```bat
+hostname
+```
+Or to get their IP (which you can then resolve with `ping -a`):
+```bat
+ipconfig
+```
+(Look for the IPv4 address.)
+
+## Note
+- There’s usually no way to list *all* hostnames on a restricted school network without admin/IT access.
+- Even if you get the right name, `msg` may still be blocked by school policy. In that case, the local popup script has to be run on your friend’s PC.
